@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "apkgrpc"
+version = "0.1.0"
+description = "Pure-Python Android APK/APKM gRPC & Protobuf Lite reverse-engineering, codegen, semantic diff, and MCP toolkit."
+readme = "PYPI_README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [{ name = "Edmond Abraham" }]
+keywords = ["android", "apk", "grpc", "protobuf", "dex", "reverse-engineering", "r8", "mcp", "codegen"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Code Generators",
+    "Topic :: Software Development :: Disassemblers",
+]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+apkgrpc = "apkgrpc.cli:main"
+apkgrpc-mcp = "apkgrpc.mcp_server:main"
+
+[project.urls]
+Homepage = "https://github.com/gitedmond/apkgrpc"
+Repository = "https://github.com/gitedmond/apkgrpc"
+Issues = "https://github.com/gitedmond/apkgrpc/issues"
+
+[tool.setuptools.packages.find]
+include = ["apkgrpc*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        python-version: ["3.10", "3.12"]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install package and dev dependencies
+        run: python -m pip install -e ".[dev]"
+      - name: Run unit tests
+        run: pytest -v
+
+  protoc-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install protoc
+        run: sudo apt-get update && sudo apt-get install -y protobuf-compiler
+      - name: Install apkgrpc
+        run: python -m pip install -e ".[dev]"
+      - name: Verify emitted .proto compiles with protoc
+        run: |
+          python -c "
+          import tempfile, pathlib, subprocess
+          from tests.synthetic_dex import build_r8_sample_dex
+          from apkgrpc.scanner import scan_target
+          from apkgrpc.codegen.proto_emitter import emit_protos
+          with tempfile.TemporaryDirectory() as td:
+              dex_path = pathlib.Path(td) / 'classes.dex'
+              dex_path.write_bytes(build_r8_sample_dex())
+              proto_dir = pathlib.Path(td) / 'protos'
+              cat = scan_target(dex_path)
+              written = emit_protos(cat, proto_dir)
+              assert written, 'No proto files emitted'
+              subprocess.check_call([
+                  'protoc', f'-I{proto_dir}',
+                  '-o', str(pathlib.Path(td) / 'out.desc'),
+                  *[str(p) for p in written],
+              ])
+              print(f'protoc verified {len(written)} .proto files successfully')
+          "
