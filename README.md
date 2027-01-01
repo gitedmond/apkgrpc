@@ -1,8 +1,11 @@
 # apkgrpc
 
+[![CI](https://github.com/gitedmond/apkgrpc/actions/workflows/ci.yml/badge.svg)](https://github.com/gitedmond/apkgrpc/actions/workflows/ci.yml)
+[![License: MITNC-1.0](https://img.shields.io/badge/license-MITNC--1.0-blue)](LICENSE)
+
 **Pure-Python Android APK/APKM gRPC & Protobuf Lite reverse-engineering, codegen, R8-invariant semantic diff, and MCP toolkit.**
 
-> Built as the generalized standalone sister project to [`gwifi`](https://github.com/gitedmond/google-wifi-api). Zero Java, zero JADX, zero third-party runtime dependencies — pure Python `>=3.10` stdlib.
+> Built as the generalized standalone sister project to [`gwifi`](https://github.com/gitedmond/google-wifi-api) and [`terraform-provider-gwifi`](https://github.com/gitedmond/terraform-provider-gwifi). Zero Java, zero JADX, zero third-party runtime dependencies — pure Python `>=3.10` stdlib.
 
 ---
 
